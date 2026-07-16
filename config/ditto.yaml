@@ -1,0 +1,21 @@
+hyperparameters:
+  client:
+    batch_size: 10
+    lam: 1
+    local_epochs: 10
+    loss: CrossEntropyLoss
+    model: heart_model.HeartMLP
+    optimizer:
+      lr: 0.01
+      momentum: 0.9
+      weight_decay: 0.0001
+      name: SGD
+    scheduler:
+      gamma: 1
+      step_size: 1
+      name: StepLR
+    tau: 5
+  model: heart_model.HeartMLP
+  server:
+    weighted: true
+name: fluke.algorithms.ditto.Ditto
