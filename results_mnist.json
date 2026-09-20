@@ -1,0 +1,50 @@
+[
+  {
+    "gamma": 1.0,
+    "rounds": 30,
+    "dataset": "MNIST",
+    "final_acc": 0.098,
+    "best_acc": 0.8476,
+    "best_round": 2
+  },
+  {
+    "gamma": 0.7,
+    "rounds": 30,
+    "dataset": "MNIST",
+    "final_acc": 0.098,
+    "best_acc": 0.8676,
+    "best_round": 2
+  },
+  {
+    "gamma": 0.5,
+    "rounds": 30,
+    "dataset": "MNIST",
+    "final_acc": 0.098,
+    "best_acc": 0.8885,
+    "best_round": 4
+  },
+  {
+    "gamma": 0.4,
+    "rounds": 30,
+    "dataset": "MNIST",
+    "final_acc": 0.098,
+    "best_acc": 0.9048,
+    "best_round": 6
+  },
+  {
+    "gamma": 0.3,
+    "rounds": 30,
+    "dataset": "MNIST",
+    "final_acc": 0.6359,
+    "best_acc": 0.942,
+    "best_round": 16
+  },
+  {
+    "gamma": 0.1,
+    "rounds": 30,
+    "dataset": "MNIST",
+    "final_acc": 0.969,
+    "best_acc": 0.969,
+    "best_round": 30
+  }
+]

@@ -1,9 +1,10 @@
 data:
-  client_split: 0.2
+  client_split: 0
   dataset:
     name: heart_dataset.HeartDataset
   distribution:
-    name: iid
+    name: dir
+    beta: 0.5
   keep_test: true
   sampling_perc: 1.0
   server_split: 0.0
@@ -12,7 +13,7 @@ data:
 protocol:
   eligible_perc: 0.5
   n_clients: 8
-  n_rounds: 100
+  n_rounds: 200
 eval:
   eval_every: 1
   post_fit: true

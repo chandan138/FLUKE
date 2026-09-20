@@ -1,0 +1,42 @@
+[
+  {
+    "dataset": "Heart Disease",
+    "distribution": "IID",
+    "rounds": 100,
+    "original_acc": 0.53333,
+    "best_gamma": 0.4,
+    "best_damped_acc": 0.85,
+    "improvement": 0.31667,
+    "verdict": "Damped BETTER"
+  },
+  {
+    "dataset": "HAR",
+    "distribution": "IID",
+    "rounds": 30,
+    "original_acc": 0.16831,
+    "best_gamma": 0.1,
+    "best_damped_acc": 0.9508,
+    "improvement": 0.78249,
+    "verdict": "Damped BETTER"
+  },
+  {
+    "dataset": "HAR",
+    "distribution": "Non-IID",
+    "rounds": 30,
+    "original_acc": 0.16831,
+    "best_gamma": 0.1,
+    "best_damped_acc": 0.9301,
+    "improvement": 0.7617900000000001,
+    "verdict": "Damped BETTER"
+  },
+  {
+    "dataset": "MNIST",
+    "distribution": "Non-IID",
+    "rounds": 30,
+    "original_acc": 0.098,
+    "best_gamma": 0.1,
+    "best_damped_acc": 0.9545,
+    "improvement": 0.8565,
+    "verdict": "Damped BETTER"
+  }
+]

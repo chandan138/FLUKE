@@ -11,4 +11,6 @@ hyperparameters:
   model: heart_model.HeartMLP
   server:
     global_step: 2
+    weighted: true
+    lr: 0.1
 name: fluke.algorithms.scaffold.SCAFFOLD

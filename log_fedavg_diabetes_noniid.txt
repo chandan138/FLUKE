@@ -1,0 +1,306 @@
+┌───────────────────────────────────────────────────┐
+│     ██████  ████             █████                │
+│    ███░░███░░███            ░░███                 │
+│   ░███ ░░░  ░███  █████ ████ ░███ █████  ██████   │
+│  ███████    ░███ ░░███ ░███  ░███░░███  ███░░███  │
+│ ░░░███░     ░███  ░███ ░███  ░██████░  ░███████   │
+│   ░███      ░███  ░███ ░███  ░███░░███ ░███░░░    │
+│   █████     █████ ░░████████ ████ █████░░██████   │
+│  ░░░░░     ░░░░░   ░░░░░░░░ ░░░░ ░░░░░  ░░░░░░    │
+└───────────────────── v0.8.1 ──────────────────────┘
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1785236106.260982   24396 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1785236111.402149   24396 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+Final feature count: 8
+┌─────────────────────────────── Configuration ───────────────────────────────┐
+│ {                                                                           │
+│     'data': {                                                               │
+│         'client_split': 0,                                                  │
+│         'dataset': {                                                        │
+│             'name': 'diabetes_dataset.diabetesDataset',                     │
+│             'path': './data'                                                │
+│         },                                                                  │
+│         'distribution': {                                                   │
+│             'name': 'dir',                                                  │
+│             'beta': 0.5                                                     │
+│         },                                                                  │
+│         'keep_test': True,                                                  │
+│         'sampling_perc': 1.0,                                               │
+│         'server_split': 0.0,                                                │
+│         'server_test': True,                                                │
+│         'uniform_test': False                                               │
+│     },                                                                      │
+│     'protocol': {                                                           │
+│         'eligible_perc': 1.0,                                               │
+│         'n_clients': 5,                                                     │
+│         'n_rounds': 100                                                     │
+│     },                                                                      │
+│     'eval': {                                                               │
+│         'eval_every': 1,                                                    │
+│         'post_fit': True,                                                   │
+│         'server': True,                                                     │
+│         'task': 'classification',                                           │
+│         'pre_fit': False,                                                   │
+│         'locals': False                                                     │
+│     },                                                                      │
+│     'exp': {                                                                │
+│         'device': 'cpu',                                                    │
+│         'seed': 42,                                                         │
+│         'inmemory': True                                                    │
+│     },                                                                      │
+│     'logger': {                                                             │
+│         'name': 'Log'                                                       │
+│     },                                                                      │
+│     'method': {                                                             │
+│         'hyperparameters': {                                                │
+│             'client': {                                                     │
+│                 'batch_size': 64,                                           │
+│                 'local_epochs': 10,                                         │
+│                 'loss': 'CrossEntropyLoss',                                 │
+│                 'optimizer': {                                              │
+│                     'lr': 0.01,                                             │
+│                     'momentum': 0.9,                                        │
+│                     'weight_decay': 1e-05,                                  │
+│                     'name': 'SGD'                                           │
+│                 },                                                          │
+│                 'persistency': True,                                        │
+│                 'scheduler': {                                              │
+│                     'gamma': 1,                                             │
+│                     'step_size': 1,                                         │
+│                     'name': 'StepLR'                                        │
+│                 }                                                           │
+│             },                                                              │
+│             'model': 'heart_model.HeartMLP',                                │
+│             'server': {                                                     │
+│                 'weighted': True                                            │
+│             }                                                               │
+│         },                                                                  │
+│         'name': 'fluke.algorithms.fedavg.FedAVG'                            │
+│     },                                                                      │
+│     'save': {},                                                             │
+│     'exp_id': '5e815c310eb94f4ba9b5af108d9ad2a8'                            │
+│ }                                                                           │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌─────────────────────────────── FL algorithm ────────────────────────────────┐
+│ FedAVG[5e815c310eb94f4ba9b5af108d9ad2a8](                                   │
+│         model=heart_model.HeartMLP(),                                       │
+│         Client[0-4](                                                        │
+│              optim=OptCfg(SGD,                                              │
+│                            lr=0.01,                                         │
+│                            momentum=0.9,                                    │
+│                            weight_decay=1e-05,                              │
+│                            StepLR(gamma=1,                                  │
+│                                   step_size=1)),                            │
+│              batch_size=64,                                                 │
+│              loss_fn=CrossEntropyLoss(),                                    │
+│              local_epochs=10,                                               │
+│              fine_tuning_epochs=0,                                          │
+│              clipping=0),                                                   │
+│         Server(                                                             │
+│            weighted=True,                                                   │
+│            lr=1.0)                                                          │
+│ )                                                                           │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+FL Rounds ----------------------------------------   0% -:--:--
+Local Training ----------------------------------------   0% -:--:--
+Error: mat1 and mat2 shapes cannot be multiplied (49x8 and 18x32)
+┌───────────────────── Traceback (most recent call last) ─────────────────────┐
+│ C:\Users\Sanjiv Kr                                                          │
+│ Sah\AppData\Local\Programs\Python\Python313\Lib\site-packages\fluke\run.py: │
+│ 157 in federation                                                           │
+│                                                                             │
+│   154 │   except Exception as e:                                            │
+│   155 │   │   raise e                                                       │
+│   156 │                                                                     │
+│ > 157 │   _run_federation(cfg, resume, show_dist)                           │
+│   158                                                                       │
+│   159                                                                       │
+│   160 @app.command()                                                        │
+│                                                                             │
+│ C:\Users\Sanjiv Kr                                                          │
+│ Sah\AppData\Local\Programs\Python\Python313\Lib\site-packages\fluke\run.py: │
+│ 235 in _run_federation                                                      │
+│                                                                             │
+│   232 │   │   FlukeENV.clear()                                              │
+│   233 │   │   log.close()                                                   │
+│   234 │   │   FlukeENV().close_cache()                                      │
+│ > 235 │   │   raise e                                                       │
+│   236 │                                                                     │
+│   237 │   log.close()                                                       │
+│   238                                                                       │
+│                                                                             │
+│ C:\Users\Sanjiv Kr                                                          │
+│ Sah\AppData\Local\Programs\Python\Python313\Lib\site-packages\fluke\run.py: │
+│ 228 in _run_federation                                                      │
+│                                                                             │
+│   225 │   │   fl_algo.load(resume)                                          │
+│   226 │                                                                     │
+│   227 │   try:                                                              │
+│ > 228 │   │   fl_algo.run(cfg.protocol.n_rounds,                            │
+│       cfg.protocol.eligible_perc)                                           │
+│   229 │   except Exception as e:                                            │
+│   230 │   │   log.log(f"Error: {e}")                                        │
+│   231 │   │   FlukeENV().force_close()                                      │
+│                                                                             │
+│ C:\Users\Sanjiv Kr                                                          │
+│ Sah\AppData\Local\Programs\Python\Python313\Lib\site-packages\fluke\algorit │
+│ hms\__init__.py:371 in run                                                  │
+│                                                                             │
+│   368 │   │   │   │   │   self.server.broadcast_model(eligible)             │
+│   369 │   │   │   │   │                                                     │
+│   370 │   │   │   │   │   for c, client in enumerate(eligible):             │
+│ > 371 │   │   │   │   │   │   client.local_update(rnd + 1)                  │
+│   372 │   │   │   │   │   │   self._participants.update([client.index])  #  │
+│       fixme                                                                 │
+│   373 │   │   │   │   │   │   progress_client.update(task_id=task_local,    │
+│       completed=c + 1)                                                      │
+│   374 │   │   │   │   │   │   progress_fl.update(task_id=task_rounds,       │
+│       advance=1)                                                            │
+│                                                                             │
+│ C:\Users\Sanjiv Kr                                                          │
+│ Sah\AppData\Local\Programs\Python\Python313\Lib\site-packages\fluke\client. │
+│ py:314 in local_update                                                      │
+│                                                                             │
+│   311 │   │   self.notify("start_fit", round=current_round,                 │
+│       client_id=self.index, model=self.model)                               │
+│   312 │   │                                                                 │
+│   313 │   │   try:                                                          │
+│ > 314 │   │   │   loss = self.fit()                                         │
+│   315 │   │   except KeyboardInterrupt:                                     │
+│   316 │   │   │   if fluke_env.is_parallel_client():                        │
+│   317 │   │   │   │   self._dataparallel_to_model()                         │
+│                                                                             │
+│ C:\Users\Sanjiv Kr                                                          │
+│ Sah\AppData\Local\Programs\Python\Python313\Lib\site-packages\fluke\client. │
+│ py:386 in fit                                                               │
+│                                                                             │
+│   383 │   │   │   for _, (X, y) in enumerate(self.train_set):               │
+│   384 │   │   │   │   X, y = X.to(self.device), y.to(self.device)           │
+│   385 │   │   │   │   self.optimizer.zero_grad()                            │
+│ > 386 │   │   │   │   y_hat = self.model(X)                                 │
+│   387 │   │   │   │   loss = self.hyper_params.loss_fn(y_hat, y)            │
+│   388 │   │   │   │   loss.backward()                                       │
+│   389 │   │   │   │   self._clip_grads(self.model)                          │
+│                                                                             │
+│ C:\Users\Sanjiv Kr                                                          │
+│ Sah\AppData\Local\Programs\Python\Python313\Lib\site-packages\torch\nn\modu │
+│ les\module.py:1773 in _wrapped_call_impl                                    │
+│                                                                             │
+│   1770 │   │   if self._compiled_call_impl is not None:                     │
+│   1771 │   │   │   return self._compiled_call_impl(*args, **kwargs)  #      │
+│        type: ignore[misc]                                                   │
+│   1772 │   │   else:                                                        │
+│ > 1773 │   │   │   return self._call_impl(*args, **kwargs)                  │
+│   1774 │                                                                    │
+│   1775 │   # torchrec tests the code consistency with the following code    │
+│   1776 │   # fmt: off                                                       │
+│                                                                             │
+│ C:\Users\Sanjiv Kr                                                          │
+│ Sah\AppData\Local\Programs\Python\Python313\Lib\site-packages\torch\nn\modu │
+│ les\module.py:1784 in _call_impl                                            │
+│                                                                             │
+│   1781 │   │   if not (self._backward_hooks or self._backward_pre_hooks or  │
+│        self._forward_hooks or self._forward_pre_hooks                       │
+│   1782 │   │   │   │   or _global_backward_pre_hooks or                     │
+│        _global_backward_hooks                                               │
+│   1783 │   │   │   │   or _global_forward_hooks or                          │
+│        _global_forward_pre_hooks):                                          │
+│ > 1784 │   │   │   return forward_call(*args, **kwargs)                     │
+│   1785 │   │                                                                │
+│   1786 │   │   result = None                                                │
+│   1787 │   │   called_always_called_hooks = set()                           │
+│                                                                             │
+│ C:\Users\Sanjiv Kr Sah\Desktop\Internship.26\fluke\fluke\heart_model.py:16  │
+│ in forward                                                                  │
+│                                                                             │
+│   13 │   │   self.head = nn.Linear(16, n_classes)                           │
+│   14 │                                                                      │
+│   15 │   def forward(self, x):                                              │
+│ > 16 │   │   z = self.encoder(x)                                            │
+│   17 │   │   return self.head(z)                                            │
+│   18                                                                        │
+│                                                                             │
+│ C:\Users\Sanjiv Kr                                                          │
+│ Sah\AppData\Local\Programs\Python\Python313\Lib\site-packages\torch\nn\modu │
+│ les\module.py:1773 in _wrapped_call_impl                                    │
+│                                                                             │
+│   1770 │   │   if self._compiled_call_impl is not None:                     │
+│   1771 │   │   │   return self._compiled_call_impl(*args, **kwargs)  #      │
+│        type: ignore[misc]                                                   │
+│   1772 │   │   else:                                                        │
+│ > 1773 │   │   │   return self._call_impl(*args, **kwargs)                  │
+│   1774 │                                                                    │
+│   1775 │   # torchrec tests the code consistency with the following code    │
+│   1776 │   # fmt: off                                                       │
+│                                                                             │
+│ C:\Users\Sanjiv Kr                                                          │
+│ Sah\AppData\Local\Programs\Python\Python313\Lib\site-packages\torch\nn\modu │
+│ les\module.py:1784 in _call_impl                                            │
+│                                                                             │
+│   1781 │   │   if not (self._backward_hooks or self._backward_pre_hooks or  │
+│        self._forward_hooks or self._forward_pre_hooks                       │
+│   1782 │   │   │   │   or _global_backward_pre_hooks or                     │
+│        _global_backward_hooks                                               │
+│   1783 │   │   │   │   or _global_forward_hooks or                          │
+│        _global_forward_pre_hooks):                                          │
+│ > 1784 │   │   │   return forward_call(*args, **kwargs)                     │
+│   1785 │   │                                                                │
+│   1786 │   │   result = None                                                │
+│   1787 │   │   called_always_called_hooks = set()                           │
+│                                                                             │
+│ C:\Users\Sanjiv Kr                                                          │
+│ Sah\AppData\Local\Programs\Python\Python313\Lib\site-packages\torch\nn\modu │
+│ les\container.py:244 in forward                                             │
+│                                                                             │
+│    241 │   # with Any as TorchScript expects a more precise type            │
+│    242 │   def forward(self, input):                                        │
+│    243 │   │   for module in self:                                          │
+│ >  244 │   │   │   input = module(input)                                    │
+│    245 │   │   return input                                                 │
+│    246 │                                                                    │
+│    247 │   def append(self, module: Module) -> Self:                        │
+│                                                                             │
+│ C:\Users\Sanjiv Kr                                                          │
+│ Sah\AppData\Local\Programs\Python\Python313\Lib\site-packages\torch\nn\modu │
+│ les\module.py:1773 in _wrapped_call_impl                                    │
+│                                                                             │
+│   1770 │   │   if self._compiled_call_impl is not None:                     │
+│   1771 │   │   │   return self._compiled_call_impl(*args, **kwargs)  #      │
+│        type: ignore[misc]                                                   │
+│   1772 │   │   else:                                                        │
+│ > 1773 │   │   │   return self._call_impl(*args, **kwargs)                  │
+│   1774 │                                                                    │
+│   1775 │   # torchrec tests the code consistency with the following code    │
+│   1776 │   # fmt: off                                                       │
+│                                                                             │
+│ C:\Users\Sanjiv Kr                                                          │
+│ Sah\AppData\Local\Programs\Python\Python313\Lib\site-packages\torch\nn\modu │
+│ les\module.py:1784 in _call_impl                                            │
+│                                                                             │
+│   1781 │   │   if not (self._backward_hooks or self._backward_pre_hooks or  │
+│        self._forward_hooks or self._forward_pre_hooks                       │
+│   1782 │   │   │   │   or _global_backward_pre_hooks or                     │
+│        _global_backward_hooks                                               │
+│   1783 │   │   │   │   or _global_forward_hooks or                          │
+│        _global_forward_pre_hooks):                                          │
+│ > 1784 │   │   │   return forward_call(*args, **kwargs)                     │
+│   1785 │   │                                                                │
+│   1786 │   │   result = None                                                │
+│   1787 │   │   called_always_called_hooks = set()                           │
+│                                                                             │
+│ C:\Users\Sanjiv Kr                                                          │
+│ Sah\AppData\Local\Programs\Python\Python313\Lib\site-packages\torch\nn\modu │
+│ les\linear.py:125 in forward                                                │
+│                                                                             │
+│   122 │   │   │   init.uniform_(self.bias, -bound, bound)                   │
+│   123 │                                                                     │
+│   124 │   def forward(self, input: Tensor) -> Tensor:                       │
+│ > 125 │   │   return F.linear(input, self.weight, self.bias)                │
+│   126 │                                                                     │
+│   127 │   def extra_repr(self) -> str:                                      │
+│   128 │   │   return f"in_features={self.in_features},                      │
+│       out_features={self.out_features}, bias={self.bias is not None}"       │
+└─────────────────────────────────────────────────────────────────────────────┘
+RuntimeError: mat1 and mat2 shapes cannot be multiplied (49x8 and 18x32)

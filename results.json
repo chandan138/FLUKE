@@ -1,0 +1,72 @@
+[
+  {
+    "gamma": 1.0,
+    "rounds": 100,
+    "final_acc": 0.53333,
+    "best_acc": 0.86667,
+    "best_round": 11
+  },
+  {
+    "gamma": 0.7,
+    "rounds": 100,
+    "final_acc": 0.53333,
+    "best_acc": 0.85,
+    "best_round": 21
+  },
+  {
+    "gamma": 0.5,
+    "rounds": 100,
+    "final_acc": 0.53333,
+    "best_acc": 0.86667,
+    "best_round": 29
+  },
+  {
+    "gamma": 0.4,
+    "rounds": 100,
+    "final_acc": 0.85,
+    "best_acc": 0.88333,
+    "best_round": 72
+  },
+  {
+    "gamma": 0.3,
+    "rounds": 100,
+    "final_acc": 0.81667,
+    "best_acc": 0.86667,
+    "best_round": 67
+  },
+  {
+    "gamma": 0.1,
+    "rounds": 100,
+    "final_acc": 0.8,
+    "best_acc": 0.85,
+    "best_round": 41
+  },
+  {
+    "gamma": 0.4,
+    "rounds": 200,
+    "final_acc": 0.53333,
+    "best_acc": 0.88333,
+    "best_round": 72
+  },
+  {
+    "gamma": 0.32,
+    "rounds": 200,
+    "final_acc": 0.78333,
+    "best_acc": 0.86667,
+    "best_round": 47
+  },
+  {
+    "gamma": 0.3,
+    "rounds": 200,
+    "final_acc": 0.8,
+    "best_acc": 0.86667,
+    "best_round": 67
+  },
+  {
+    "gamma": 0.1,
+    "rounds": 200,
+    "final_acc": 0.8,
+    "best_acc": 0.85,
+    "best_round": 41
+  }
+]

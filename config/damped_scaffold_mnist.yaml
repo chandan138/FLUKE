@@ -1,0 +1,19 @@
+hyperparameters:
+  client:
+    batch_size: 32
+    gamma: 0.1
+    local_epochs: 5
+    loss: CrossEntropyLoss
+    optimizer:
+      lr: 0.01
+      momentum: 0.9
+      weight_decay: 1e-05
+      name: SGD
+    scheduler:
+      gamma: 1
+      step_size: 1
+      name: StepLR
+  model: MNIST_2NN
+  server:
+    weighted: true
+name: damped_scaffold.DampedSCAFFOLD
